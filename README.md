@@ -1,7 +1,3 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
-
 # 🎨 StickerGenius AI
 
 [![React](https://img.shields.io/badge/React-19.2.0-blue.svg)](https://reactjs.org/)
@@ -139,7 +135,7 @@ MIT License - 详见 [LICENSE](LICENSE) 文件
 
 ## 📞 联系方式
 
-- 项目地址: https://ai.studio/apps/drive/1WTIw0j6YGoMX3kMjWv3Zuaa0UQcNHnXk
+- 项目地址: https://github.com/Yang642514/stickergenius-ai.git
 - 问题反馈: 请通过 GitHub Issues 提交
 
 ---
