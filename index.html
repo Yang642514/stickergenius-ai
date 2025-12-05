@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>StickerGenius AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              slate: {
+                850: '#1e293b', // Custom dark shade
+                900: '#0f172a',
+                950: '#020617',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Robust Library Loading with Native Fallbacks -->
+    <script 
+      src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js" 
+      onerror="this.onerror=null; this.src='https://npm.elemecdn.com/gif.js@0.2.0/dist/gif.js'; this.onerror=function(){this.src='https://unpkg.com/gif.js@0.2.0/dist/gif.js'}"
+    ></script>
+
+    <script 
+      src="https://cdn.jsdelivr.net/npm/gifuct-js@2.1.2/dist/gifuct-js.min.js" 
+      onerror="this.onerror=null; this.src='https://npm.elemecdn.com/gifuct-js@2.1.2/dist/gifuct-js.min.js'; this.onerror=function(){this.src='https://unpkg.com/gifuct-js@2.1.2/dist/gifuct-js.min.js'}"
+    ></script>
+    
+    <style>
+      body { 
+        font-family: 'Plus Jakarta Sans', sans-serif; 
+        background-color: #f8fafc;
+        overflow-x: hidden;
+        transition: background-color 0.3s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .dark body {
+        background-color: #0f172a;
+      }
+      
+      /* Refined Scrollbar Styles */
+      ::-webkit-scrollbar { 
+        width: 6px; 
+        height: 6px; 
+      }
+      ::-webkit-scrollbar-track { 
+        background: transparent; 
+      }
+      ::-webkit-scrollbar-thumb { 
+        background: rgba(148, 163, 184, 0.3); 
+        border-radius: 10px; 
+        border: 2px solid transparent; /* Creates padding effect */
+        background-clip: content-box;
+      }
+      .dark ::-webkit-scrollbar-thumb { 
+        background: rgba(148, 163, 184, 0.2); 
+        background-clip: content-box;
+      }
+      ::-webkit-scrollbar-thumb:hover { 
+        background: rgba(148, 163, 184, 0.6); 
+        background-clip: content-box;
+      }
+
+      /* Mobile Optimization: Hide scrollbar visual but keep functionality */
+      @media (max-width: 768px) {
+        ::-webkit-scrollbar {
+          width: 0px;
+          height: 0px;
+          background: transparent;
+        }
+        body {
+          scrollbar-width: none; /* Firefox */
+          -ms-overflow-style: none;  /* IE 10+ */
+        }
+      }
+      
+      input[type=range] {
+        -webkit-appearance: none;
+        background: transparent;
+      }
+      input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        height: 20px;
+        width: 20px;
+        border-radius: 50%;
+        background: #4f46e5;
+        cursor: pointer;
+        margin-top: -8px; 
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 1), 0 4px 6px rgba(0,0,0,0.1);
+        transition: transform 0.1s;
+      }
+      .dark input[type=range]::-webkit-slider-thumb {
+         box-shadow: 0 0 0 4px rgba(30, 41, 59, 1), 0 4px 6px rgba(0,0,0,0.3);
+      }
+
+      input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.1); }
+      input[type=range]::-webkit-slider-runnable-track {
+        width: 100%;
+        height: 4px;
+        cursor: pointer;
+        background: #e2e8f0;
+        border-radius: 2px;
+      }
+      .dark input[type=range]::-webkit-slider-runnable-track {
+        background: #334155;
+      }
+
+      /* Light Mode Glass */
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+      }
+      
+      /* Dark Mode Glass */
+      .dark .glass-panel {
+        background: rgba(30, 41, 59, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+      }
+      
+      .dark .glass-card {
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+      }
+
+      .glass-nav {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      }
+
+      .dark .glass-nav {
+        background: rgba(15, 23, 42, 0.85);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      /* Optimized Mesh Gradient */
+      .mesh-bg-animated {
+        position: fixed;
+        top: 0; left: 0; width: 100vw; height: 100vh;
+        z-index: -1;
+        background-color: #f0f4ff;
+        background-image: 
+            radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%), 
+            radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.15) 0px, transparent 50%), 
+            radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.15) 0px, transparent 50%),
+            radial-gradient(at 0% 100%, rgba(6, 182, 212, 0.15) 0px, transparent 50%);
+        background-size: 100% 100%;
+        will-change: transform;
+        transition: background 0.5s ease;
+      }
+      
+      .dark .mesh-bg-animated {
+        background-color: #020617; /* Slate 950 */
+        background-image: 
+            radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0px, transparent 50%), 
+            radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.08) 0px, transparent 50%), 
+            radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.08) 0px, transparent 50%),
+            radial-gradient(at 0% 100%, rgba(6, 182, 212, 0.08) 0px, transparent 50%);
+      }
+
+      .text-gradient-flow {
+        background-size: 200% auto;
+        animation: textFlow 5s linear infinite;
+      }
+      @keyframes textFlow {
+        to { background-position: 200% center; }
+      }
+
+      .scan-beam {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent, rgba(99, 102, 241, 0.1) 50%, transparent);
+        transform: translateY(-100%);
+        animation: scan 3s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes scan {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(100%); }
+      }
+
+      @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in-up { animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+      
+      .animate-float { animation: float 6s ease-in-out infinite; }
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+      }
+      
+      .animate-float-delayed { animation: float 7s ease-in-out 1s infinite; }
+      .animate-pulse-glow { animation: pulseGlow 3s infinite; }
+      @keyframes pulseGlow {
+        0%, 100% { box-shadow: 0 0 10px rgba(99, 102, 241, 0.1); }
+        50% { box-shadow: 0 0 25px rgba(99, 102, 241, 0.3); }
+      }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "jszip": "https://aistudiocdn.com/jszip@^3.10.1/dist/jszip.min.js",
+    "i18next": "https://aistudiocdn.com/i18next@^23.10.0",
+    "react-i18next": "https://aistudiocdn.com/react-i18next@^14.0.5"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

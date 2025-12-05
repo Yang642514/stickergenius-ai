@@ -1,0 +1,5 @@
+{
+  "name": "StickerGenius AI",
+  "description": "An intelligent sticker sheet splitter that automatically crops, resizes, and formats sticker packs for social platforms using Pollinations AI (Vision).",
+  "requestFramePermissions": []
+}
