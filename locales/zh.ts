@@ -30,7 +30,7 @@ export const zh = {
       testing: "正在测试...",
       test_success: "连接成功",
       test_error: "连接失败，请检查密钥",
-      security_note: "* 安全存储于您的浏览器中 (已加密)。",
+      security_note: "* 仅在当前浏览器本地混淆保存，并非真正加密。请勿在不可信设备上保存长期密钥。",
       loading_models: "正在加载模型..."
     },
     welcome: {
