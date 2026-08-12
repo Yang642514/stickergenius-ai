@@ -3,7 +3,7 @@ import { loadImage, alignBoxToContent } from "../utils/imageUtils";
 import { secureStorage } from "../utils/secureStorage";
 
 // Use public endpoints which are more stable for CORS-free requests
-const DEFAULT_ENDPOINT = "https://text.pollinations.ai/openai/chat/completions";
+export const DEFAULT_ENDPOINT = "https://text.pollinations.ai/openai/chat/completions";
 const DEFAULT_TEXT_MODELS_ENDPOINT = "https://text.pollinations.ai/models";
 const DEFAULT_IMAGE_MODELS_ENDPOINT = "https://image.pollinations.ai/models";
 // For POST requests (Img2Img), we try the OpenAI compatible endpoint or fallback to prompt
@@ -19,7 +19,7 @@ const CACHE_TTL = 60 * 60 * 1000; // 1 Hour
 
 const getApiKey = () => {
   // Try secure storage first, fallback to process env
-  return secureStorage.getItem('pollinations_api_key') || process.env.API_KEY || "";
+  return secureStorage.getItem('pollinations_api_key') || "";
 };
 
 const getEndpoint = () => {

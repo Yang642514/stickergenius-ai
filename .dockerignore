@@ -51,7 +51,7 @@ docker-compose.yml
 
 # 文档
 README.md
-docs/
+DEPLOYMENT.md
 
 # 测试
 __tests__/

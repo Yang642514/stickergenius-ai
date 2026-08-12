@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Key, ExternalLink, ShieldCheck, Check, Lock, Server, Box, RefreshCw, Loader2, Wifi } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { fetchPollinationsModels, PollinationsModel } from '../services/geminiService';
+import { DEFAULT_ENDPOINT, fetchPollinationsModels, PollinationsModel } from '../services/geminiService';
 import { secureStorage } from '../utils/secureStorage';
 
 interface SettingsModalProps {
@@ -27,8 +27,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
   const [isTesting, setIsTesting] = useState(false);
   const [testResult, setTestResult] = useState<'success' | 'error' | null>(null);
 
-  // New V1 Endpoint
-  const DEFAULT_ENDPOINT = 'https://enter.pollinations.ai/api/generate/v1/chat/completions';
   const DEFAULT_MODEL = 'openai';
 
   useEffect(() => {

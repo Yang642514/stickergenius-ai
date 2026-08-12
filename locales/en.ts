@@ -30,7 +30,7 @@ export const en = {
       testing: "Testing...",
       test_success: "Connection Successful",
       test_error: "Connection Failed",
-      security_note: "* Stored securely in your browser (Encrypted).",
+      security_note: "* Obfuscated in this browser only; this is not real encryption. Do not save long-lived keys on untrusted devices.",
       loading_models: "Loading models..."
     },
     welcome: {
