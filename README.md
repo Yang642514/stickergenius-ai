@@ -2,7 +2,16 @@
 
 浏览器端贴纸处理工具，支持图片、GIF 和视频素材的裁剪、背景去除、尺寸调整、批量导出，并提供可选的 Pollinations AI 识别与生成能力。
 
-[在线体验](https://stickergenius-ai.vercel.app)
+[在线体验](https://stickergenius-ai.vercel.app) · [问题反馈](https://github.com/Yang642514/stickergenius-ai/issues)
+
+![StickerGenius AI 主界面](docs/images/stickergenius-overview.png)
+
+## 项目状态
+
+- 当前形态：可直接使用的浏览器端工具
+- 技术栈：React、TypeScript、Vite、Nginx
+- 本地处理：裁剪、颜色阈值去底、尺寸调整、GIF/视频处理与 ZIP 导出
+- 外部依赖：AI 识别和生成能力依赖用户配置的 Pollinations 兼容接口
 
 ## 主要能力
 
@@ -84,5 +93,3 @@ nginx-static.conf        SPA 静态服务配置
 - 部分 GIF/视频处理依赖浏览器能力和第三方 CDN，离线环境下可能不可用。
 - AI 输出质量和模型可用性取决于外部 Pollinations 服务。
 - 仓库当前没有独立的开源许可证文件；README 不再把项目声明为 MIT，待作者正式选择许可证后补充。
-
-问题反馈请使用 [GitHub Issues](https://github.com/Yang642514/stickergenius-ai/issues)。
